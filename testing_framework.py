@@ -229,3 +229,15 @@ class TestRunner:
         test.run(self.result)
         print(self.result.summary())
         return self.result
+    
+
+if __name__ == "__main__":
+    loader = TestLoader()
+
+    suite = TestSuite()
+    suite.add_test(loader.make_suite(TestCaseTest))
+    suite.add_test(loader.make_suite(TestSuiteTest))
+    suite.add_test(loader.make_suite(TestLoaderTest))
+
+    runner = TestRunner()
+    runner.run(suite)
